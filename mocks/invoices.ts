@@ -1,0 +1,82 @@
+import { Invoice } from '@/types';
+import { mockCustomers } from './customers';
+import { addDays } from 'date-fns';
+
+export const mockInvoices: Invoice[] = [
+  {
+    id: '1',
+    customerId: '1',
+    customer: mockCustomers[0],
+    jobId: '1',
+    status: 'paid',
+    invoiceNumber: 'INV-BRE-202601-0001',
+    items: [
+      {
+        id: '1',
+        description: 'Residential Cleaning',
+        quantity: 1,
+        unitPrice: 120,
+        total: 120,
+      },
+    ],
+    subtotal: 120,
+    tax: 8.4,
+    total: 128.4,
+    dueDate: addDays(new Date(), 7),
+    createdAt: new Date(2026, 0, 10),
+    updatedAt: new Date(2026, 0, 15),
+    sentAt: new Date(2026, 0, 10),
+    viewedAt: new Date(2026, 0, 11),
+    paidAt: new Date(2026, 0, 15),
+    paymentMethod: 'credit_card',
+  },
+  {
+    id: '2',
+    customerId: '2',
+    customer: mockCustomers[1],
+    jobId: '2',
+    status: 'sent',
+    invoiceNumber: 'INV-BRE-202601-0002',
+    items: [
+      {
+        id: '1',
+        description: 'Commercial Cleaning',
+        quantity: 1,
+        unitPrice: 250,
+        total: 250,
+      },
+    ],
+    subtotal: 250,
+    tax: 17.5,
+    total: 267.5,
+    dueDate: addDays(new Date(), 14),
+    createdAt: new Date(2026, 0, 15),
+    updatedAt: new Date(2026, 0, 15),
+    sentAt: new Date(2026, 0, 15),
+  },
+  {
+    id: '3',
+    customerId: '3',
+    customer: mockCustomers[2],
+    jobId: '3',
+    status: 'overdue',
+    invoiceNumber: 'INV-BRE-202601-0003',
+    items: [
+      {
+        id: '1',
+        description: 'Deep Cleaning',
+        quantity: 1,
+        unitPrice: 95,
+        total: 95,
+      },
+    ],
+    subtotal: 95,
+    tax: 6.65,
+    total: 101.65,
+    dueDate: new Date(2026, 0, 5),
+    createdAt: new Date(2026, 0, 1),
+    updatedAt: new Date(2026, 0, 18),
+    sentAt: new Date(2026, 0, 1),
+    viewedAt: new Date(2026, 0, 2),
+  },
+];

@@ -1,0 +1,53 @@
+import { Customer } from '@/types';
+
+export const mockCustomers: Customer[] = [
+  {
+    id: '1',
+    name: 'Sarah Johnson',
+    email: 'sarah.j@email.com',
+    phone: '(555) 123-4567',
+    address: '123 Maple Street, Austin, TX 78701',
+    notes: 'Prefers eco-friendly products',
+    totalJobs: 24,
+    lastService: new Date(2026, 0, 15),
+  },
+  {
+    id: '2',
+    name: 'Michael Chen',
+    email: 'mchen@techcorp.com',
+    phone: '(555) 234-5678',
+    address: '456 Oak Avenue, Austin, TX 78702',
+    notes: 'Office building - use side entrance',
+    totalJobs: 48,
+    lastService: new Date(2026, 0, 17),
+  },
+  {
+    id: '3',
+    name: 'Emily Rodriguez',
+    email: 'emily.r@gmail.com',
+    phone: '(555) 345-6789',
+    address: '789 Pine Road, Austin, TX 78703',
+    notes: 'Has a dog, friendly but large',
+    totalJobs: 12,
+    lastService: new Date(2026, 0, 10),
+  },
+  {
+    id: '4',
+    name: 'David Thompson',
+    email: 'dthompson@email.com',
+    phone: '(555) 456-7890',
+    address: '321 Elm Street, Austin, TX 78704',
+    totalJobs: 6,
+    lastService: new Date(2026, 0, 5),
+  },
+  {
+    id: '5',
+    name: 'Jennifer Martinez',
+    email: 'jmartinez@company.com',
+    phone: '(555) 567-8901',
+    address: '654 Cedar Lane, Austin, TX 78705',
+    notes: 'Focus on kitchen and bathrooms',
+    totalJobs: 18,
+    lastService: new Date(2026, 0, 12),
+  },
+];
