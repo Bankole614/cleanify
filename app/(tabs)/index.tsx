@@ -28,6 +28,7 @@ import {
   BarChart3,
   Zap,
   Sparkles,
+  TrendingUp,
 } from 'lucide-react-native';
 import Colors from '@/constants/colors';
 import { useRouter } from 'expo-router';
@@ -108,21 +109,21 @@ export default function DashboardScreen() {
       title: 'Calendar',
       icon: Calendar,
       color: Colors.gradients.secondary,
-      action: () => router.push('calendar' as any),
-    },
-    {
-      id: 'customers',
-      title: 'Customers',
-      icon: Users,
-      color: Colors.gradients.accent,
-      action: () => router.push('customers' as any),
+      action: () => router.push('screens/calendar' as any),
     },
     {
       id: 'invoices',
       title: 'Invoices',
       icon: BarChart3,
       color: Colors.gradients.success,
-      action: () => router.push('invoices' as any),
+      action: () => router.push('screens/invoices' as any),
+    },
+    {
+      id: 'business',
+      title: 'Business',
+      icon: TrendingUp,
+      color: Colors.gradients.accent,
+      action: () => router.push('screens/business' as any),
     },
   ];
 
