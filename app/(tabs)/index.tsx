@@ -401,7 +401,7 @@ export default function DashboardScreen() {
                   </View>
                 )}
 
-                {todayJobs.length > 3 && (
+                {/* {todayJobs.length > 3 && (
                   <TouchableOpacity
                     style={styles.viewMoreButton}
                     onPress={() => router.push('/calendar' as any)}
@@ -410,7 +410,7 @@ export default function DashboardScreen() {
                       View {todayJobs.length - 3} more jobs
                     </Text>
                   </TouchableOpacity>
-                )}
+                )} */}
               </View>
             )}
           </View>

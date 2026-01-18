@@ -57,11 +57,15 @@ export default function JobsScreen() {
   const statusFilters: (JobStatus | 'all')[] = ['all', 'scheduled', 'in-progress', 'completed', 'cancelled'];
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <View style={styles.header}>
-        <Text style={styles.title}>
+    <SafeAreaView style={styles.container}>
+      {/* App Bar */}
+      <View style={styles.appBar}>
+        <Text style={styles.appBarTitle}>
           {activeTab === 'jobs' ? 'Jobs' : activeTab === 'invoices' ? 'Invoices' : 'Quotes'}
         </Text>
+      </View>
+
+      <View style={styles.header}>
         <Text style={styles.subtitle}>
           {activeTab === 'jobs' ? `${filteredJobs.length} jobs found` :
            activeTab === 'invoices' ? `${filteredInvoices.length} invoices` :
@@ -75,7 +79,7 @@ export default function JobsScreen() {
           style={[styles.tab, activeTab === 'jobs' && styles.activeTab]}
           onPress={() => setActiveTab('jobs')}
         >
-          <FileText color={activeTab === 'jobs' ? Colors.primary : Colors.light.textSecondary} size={20} />
+          <FileText color={activeTab === 'jobs' ? 'white' : Colors.light.textSecondary} size={20} />
           <Text style={[styles.tabText, activeTab === 'jobs' && styles.activeTabText]}>Jobs</Text>
         </TouchableOpacity>
 
@@ -83,7 +87,7 @@ export default function JobsScreen() {
           style={[styles.tab, activeTab === 'invoices' && styles.activeTab]}
           onPress={() => setActiveTab('invoices')}
         >
-          <Receipt color={activeTab === 'invoices' ? Colors.primary : Colors.light.textSecondary} size={20} />
+          <Receipt color={activeTab === 'invoices' ? 'white' : Colors.light.textSecondary} size={20} />
           <Text style={[styles.tabText, activeTab === 'invoices' && styles.activeTabText]}>Invoices</Text>
         </TouchableOpacity>
 
@@ -91,26 +95,27 @@ export default function JobsScreen() {
           style={[styles.tab, activeTab === 'quotes' && styles.activeTab]}
           onPress={() => setActiveTab('quotes')}
         >
-          <DollarSign color={activeTab === 'quotes' ? Colors.secondary : Colors.light.textSecondary} size={20} />
+          <DollarSign color={activeTab === 'quotes' ? 'white' : Colors.light.textSecondary} size={20} />
           <Text style={[styles.tabText, activeTab === 'quotes' && styles.activeTabText]}>Quotes</Text>
         </TouchableOpacity>
       </View>
 
-      {activeTab === 'jobs' && (
-        <>
-          <View style={styles.searchContainer}>
-            <View style={styles.searchBox}>
-              <Search color={Colors.light.textSecondary} size={20} />
-              <TextInput
-                style={styles.searchInput}
-                placeholder="Search jobs..."
-                value={searchQuery}
-                onChangeText={setSearchQuery}
-                placeholderTextColor={Colors.light.textSecondary}
-              />
-            </View>
+      {/* Search and Filters */}
+      <View style={styles.controlsContainer}>
+        <View style={styles.searchContainer}>
+          <View style={styles.searchBox}>
+            <Search color={Colors.light.textSecondary} size={20} />
+            <TextInput
+              style={styles.searchInput}
+              placeholder={`Search ${activeTab}...`}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              placeholderTextColor={Colors.light.textSecondary}
+            />
           </View>
+        </View>
 
+        {activeTab === 'jobs' && (
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -134,23 +139,8 @@ export default function JobsScreen() {
               </TouchableOpacity>
             ))}
           </ScrollView>
-        </>
-      )}
-
-      {activeTab !== 'jobs' && (
-        <View style={styles.searchContainer}>
-          <View style={styles.searchBox}>
-            <Search color={Colors.light.textSecondary} size={20} />
-            <TextInput
-              style={styles.searchInput}
-              placeholder={`Search ${activeTab}...`}
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              placeholderTextColor={Colors.light.textSecondary}
-            />
-          </View>
-        </View>
-      )}
+        )}
+      </View>
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
         {activeTab === 'jobs' ? (
@@ -295,6 +285,23 @@ export default function JobsScreen() {
           </Text>
         </TouchableOpacity>
       </ScrollView>
+
+      {/* Floating Add Button */}
+      <TouchableOpacity
+        style={styles.floatingButton}
+        onPress={() => {
+          if (activeTab === 'jobs') {
+            router.push('/add-job' as any);
+          } else if (activeTab === 'invoices') {
+            router.push('/add-invoice' as any);
+          } else {
+            router.push('/add-quote' as any);
+          }
+        }}
+        activeOpacity={0.8}
+      >
+        <Plus color="white" size={24} />
+      </TouchableOpacity>
     </SafeAreaView>
   );
 }
@@ -304,64 +311,118 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.light.background,
   },
+  appBar: {
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    paddingTop: Platform.OS === 'ios' ? 50 : 16, // Extra top padding for iOS status bar
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  appBarTitle: {
+    fontSize: 20,
+    fontWeight: '700' as const,
+    color: 'white',
+    textAlign: 'center',
+  },
   header: {
     paddingHorizontal: 20,
-    paddingVertical: 20,
+    paddingTop: 16,
+    paddingBottom: 16,
   },
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: '700' as const,
     color: Colors.light.text,
+    marginBottom: 4,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 16,
     color: Colors.light.textSecondary,
-    marginTop: 4,
+    textAlign: 'center',
+    fontWeight: '500' as const,
   },
   tabContainer: {
     flexDirection: 'row',
     paddingHorizontal: 20,
     marginBottom: 20,
-    gap: 8,
+    gap: 12,
   },
   tab: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 12,
+    paddingVertical: 14,
     paddingHorizontal: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: Colors.light.card,
     borderWidth: 1,
     borderColor: Colors.light.border,
     gap: 8,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 2,
+      },
+    }),
   },
   activeTab: {
     backgroundColor: Colors.primary,
     borderColor: Colors.primary,
+    ...Platform.select({
+      ios: {
+        shadowColor: Colors.primary,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 4,
+      },
+    }),
   },
   tabText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '600' as const,
     color: Colors.light.textSecondary,
   },
   activeTabText: {
     color: 'white',
   },
-  searchContainer: {
+  controlsContainer: {
     paddingHorizontal: 20,
+    marginBottom: 20,
+  },
+  searchContainer: {
     marginBottom: 16,
   },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.light.card,
-    borderRadius: 12,
+    borderRadius: 16,
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 14,
     borderWidth: 1,
     borderColor: Colors.light.border,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 2,
+      },
+    }),
   },
   searchInput: {
     flex: 1,
@@ -370,21 +431,42 @@ const styles = StyleSheet.create({
     color: Colors.light.text,
   },
   filterContainer: {
-    paddingHorizontal: 20,
-    gap: 8,
-    marginBottom: 16,
+    gap: 12,
+    paddingVertical: 4,
   },
   filterChip: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 24,
     backgroundColor: Colors.light.card,
     borderWidth: 1,
     borderColor: Colors.light.border,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+      },
+      android: {
+        elevation: 1,
+      },
+    }),
   },
   activeFilterChip: {
     backgroundColor: Colors.primary,
     borderColor: Colors.primary,
+    ...Platform.select({
+      ios: {
+        shadowColor: Colors.primary,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 3,
+      },
+    }),
   },
   filterChipText: {
     fontSize: 14,
@@ -399,24 +481,25 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingBottom: 20,
+    paddingTop: 8,
+    paddingBottom: 100, // Extra padding for the add button
   },
   jobCard: {
     backgroundColor: Colors.light.card,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 12,
+    borderRadius: 20,
+    padding: 20,
+    marginBottom: 16,
     borderWidth: 1,
     borderColor: Colors.light.border,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 4,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
       },
       android: {
-        elevation: 2,
+        elevation: 4,
       },
     }),
   },
@@ -424,45 +507,47 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 12,
+    marginBottom: 16,
   },
   jobCustomer: {
     flexDirection: 'row',
     flex: 1,
   },
   avatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     backgroundColor: Colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: 16,
   },
   avatarText: {
     color: 'white',
-    fontSize: 16,
-    fontWeight: '600' as const,
+    fontSize: 18,
+    fontWeight: '700' as const,
   },
   jobInfo: {
     flex: 1,
     justifyContent: 'center',
   },
   jobCustomerName: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600' as const,
     color: Colors.light.text,
-    marginBottom: 2,
+    marginBottom: 4,
   },
   jobType: {
     fontSize: 14,
     color: Colors.light.textSecondary,
     textTransform: 'capitalize' as const,
+    fontWeight: '500' as const,
   },
   statusBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 16,
+    alignSelf: 'flex-start',
   },
   statusText: {
     fontSize: 12,
@@ -470,26 +555,30 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize' as const,
   },
   jobDetails: {
-    gap: 8,
-    marginBottom: 12,
+    gap: 12,
+    marginBottom: 16,
   },
   jobDetailRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 12,
   },
   jobDetailText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.light.textSecondary,
     flex: 1,
+    lineHeight: 20,
   },
   jobFooter: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: Colors.light.border,
   },
   jobPrice: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '700' as const,
     color: Colors.success,
   },
@@ -500,62 +589,66 @@ const styles = StyleSheet.create({
   },
   documentCard: {
     backgroundColor: Colors.light.card,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 12,
+    borderRadius: 20,
+    padding: 20,
+    marginBottom: 16,
     borderWidth: 1,
     borderColor: Colors.light.border,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 4,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
       },
       android: {
-        elevation: 2,
+        elevation: 4,
       },
     }),
   },
   documentHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 16,
   },
   documentIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     backgroundColor: Colors.light.surface,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: 16,
   },
   documentInfo: {
     flex: 1,
   },
   documentTitle: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600' as const,
     color: Colors.light.text,
-    marginBottom: 2,
+    marginBottom: 4,
   },
   documentSubtitle: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.light.textSecondary,
+    lineHeight: 20,
   },
   documentDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: Colors.light.border,
   },
   documentAmount: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '700' as const,
     color: Colors.primary,
   },
   documentDate: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.light.textSecondary,
   },
   addButton: {
@@ -563,15 +656,49 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 16,
+    paddingVertical: 18,
     paddingHorizontal: 24,
-    borderRadius: 12,
-    marginTop: 12,
-    gap: 8,
+    borderRadius: 16,
+    marginTop: 20,
+    marginHorizontal: 20,
+    gap: 12,
+    ...Platform.select({
+      ios: {
+        shadowColor: Colors.primary,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 6,
+      },
+    }),
   },
   addButtonText: {
     color: 'white',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600' as const,
+  },
+  floatingButton: {
+    position: 'absolute',
+    bottom: 24,
+    right: 24,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: Colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    ...Platform.select({
+      ios: {
+        shadowColor: Colors.primary,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 8,
+      },
+    }),
   },
 });
